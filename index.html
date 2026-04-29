@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Granja El Recuerdo Avícola JS — Ficha Técnica Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6EE;
+    --warm-white: #FFFDF8;
+    --gold: #C8963E;
+    --gold-light: #E8B96A;
+    --gold-dark: #8B6420;
+    --brown: #3D2B1F;
+    --brown-mid: #6B4C38;
+    --green: #2D4A2A;
+    --green-light: #4A7A45;
+    --green-pale: #EFF5EE;
+    --text: #1E1208;
+    --text-muted: #7A6050;
+    --border: #E2D4C0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--brown);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-text {
+    line-height: 1.15;
+  }
+
+  .nav-logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-size: 0.68rem;
+    color: #c4a882;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    color: #d9c5a8;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1008 0%, var(--brown) 50%, #2D1F10 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      radial-gradient(circle, var(--gold) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,150,62,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,150,62,0.15);
+    border: 1px solid rgba(200,150,62,0.4);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900;
+    color: var(--warm-white);
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: #c4a882;
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.28s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 3px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,150,62,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1.5px solid rgba(200,150,62,0.5);
+  }
+
+  .btn-outline:hover {
+    background: rgba(200,150,62,0.1);
+    border-color: var(--gold-light);
+  }
+
+  /* Egg SVG card */
+  .hero-visual {
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .egg-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,150,62,0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .egg-card svg {
+    width: 160px;
+    height: 180px;
+    filter: drop-shadow(0 12px 32px rgba(200,150,62,0.3));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .egg-card-label {
+    margin-top: 1.2rem;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .egg-card-sub {
+    font-size: 0.78rem;
+    color: #9a8070;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Stats strip */
+  .stats {
+    background: var(--warm-white);
+    border-top: 3px solid var(--gold);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    divide-x: 1px solid var(--border);
+  }
+
+  .stat {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold-dark);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-lead {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 620px;
+    margin-bottom: 3rem;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 0;
+  }
+
+  /* Ficha Técnica */
+  #ficha { background: var(--green-pale); }
+  #ficha-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .ficha-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--green-light);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .ficha-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  }
+
+  .ficha-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .ficha-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .ficha-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .ficha-card .value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 4px;
+  }
+
+  /* Tipos de Producto */
+  .tipos-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .tipos-table thead {
+    background: var(--brown);
+    color: var(--gold-light);
+  }
+
+  .tipos-table th {
+    padding: 12px 18px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .tipos-table td {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .tipos-table tr:hover td { background: var(--cream); }
+
+  .badge-ref {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* Descarga */
+  .download-block {
+    background: linear-gradient(135deg, var(--brown) 0%, #2D1F10 100%);
+    border-radius: 12px;
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .download-block::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(200,150,62,0.18) 0%, transparent 70%);
+  }
+
+  .download-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--warm-white);
+    margin-bottom: 0.5rem;
+  }
+
+  .download-text p {
+    color: #c4a882;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .btn-download {
+    background: var(--gold);
+    color: #fff;
+    padding: 15px 34px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+
+  .btn-download:hover {
+    background: #fff;
+    color: var(--gold-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  /* Empresa / Sobre nosotros */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-img-placeholder {
+    background: linear-gradient(160deg, var(--green) 0%, #1a2e18 100%);
+    border-radius: 12px;
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .about-img-placeholder svg {
+    opacity: 0.5;
+    width: 80px;
+    height: 80px;
+  }
+
+  .about-img-placeholder span {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .about-list li:last-child { border-bottom: none; }
+
+  .about-list li::before {
+    content: '✓';
+    color: var(--green-light);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Contacto */
+  #contacto { background: var(--brown); }
+
+  #contacto-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  #contacto .section-title { color: var(--warm-white); }
+  #contacto .section-tag  { color: var(--gold-light); }
+  #contacto .section-lead { color: #c4a882; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,150,62,0.2);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .contact-card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+
+  .contact-card h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .contact-card p {
+    font-size: 0.92rem;
+    color: #d9c5a8;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    background: #0e0803;
+    border-top: 2px solid var(--gold-dark);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    font-size: 0.78rem;
+    color: #6b5540;
+    letter-spacing: 0.05em;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-content  { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual   { display: none; }
+    .stats-inner   { grid-template-columns: repeat(2, 1fr); }
+    .ficha-grid    { grid-template-columns: 1fr 1fr; }
+    .about-grid    { grid-template-columns: 1fr; }
+    .about-img-placeholder { height: 220px; }
+    .contact-grid  { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .ficha-grid   { grid-template-columns: 1fr; }
+    .stats-inner  { grid-template-columns: 1fr 1fr; }
+    .download-block { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="#" class="nav-logo">
+      <!-- Logo SVG -->
+      <svg class="nav-logo-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" fill="#C8963E" opacity="0.15"/>
+        <circle cx="40" cy="40" r="38" fill="none" stroke="#C8963E" stroke-width="1.5"/>
+        <!-- Egg shape -->
+        <ellipse cx="40" cy="43" rx="16" ry="19" fill="#C8963E"/>
+        <!-- Leaves -->
+        <path d="M18 28 Q30 18 40 26 Q30 22 18 28Z" fill="#4A7A45"/>
+        <path d="M62 28 Q50 18 40 26 Q50 22 62 28Z" fill="#4A7A45"/>
+        <!-- Shine -->
+        <ellipse cx="33" cy="36" rx="4" ry="6" fill="rgba(255,255,255,0.25)" transform="rotate(-20,33,36)"/>
+      </svg>
+      <div class="nav-logo-text">
+        <strong>Granja El Recuerdo</strong>
+        <span>Avícola JS · Exportación Internacional</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="#ficha">Ficha Técnica</a></li>
+      <li><a href="#nosotros">Empresa</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        🌎 Exportación Internacional Certificada
+      </div>
+      <h1>Huevos Frescos<br>de <em>Alta Calidad</em><br>para el Mundo</h1>
+      <p class="hero-sub">
+        Producción avícola con estándares internacionales. Granja El Recuerdo Avícola JS garantiza frescura, inocuidad y trazabilidad en cada huevo, respaldado por fichas técnicas verificables para entes certificadores.
+      </p>
+      <div class="hero-actions">
+        <a href="#ficha" class="btn btn-primary">
+          📋 Ver Ficha Técnica
+        </a>
+        <a href="ficha_tecnica_huevos_granja_el_recuerdo.pdf" download class="btn btn-outline">
+          ⬇ Descargar PDF
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="egg-card">
+        <svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="eggGrad" cx="38%" cy="35%" r="65%">
+              <stop offset="0%"   stop-color="#fff8e8"/>
+              <stop offset="40%"  stop-color="#F5DFA0"/>
+              <stop offset="100%" stop-color="#C8963E"/>
+            </radialGradient>
+            <radialGradient id="yolkGrad" cx="40%" cy="38%" r="65%">
+              <stop offset="0%"   stop-color="#FFE066"/>
+              <stop offset="100%" stop-color="#E8960A"/>
+            </radialGradient>
+          </defs>
+          <!-- Shell -->
+          <ellipse cx="80" cy="96" rx="60" ry="74" fill="url(#eggGrad)"/>
+          <!-- Crack line -->
+          <path d="M80 52 L74 68 L82 76 L72 90" stroke="rgba(180,130,40,0.35)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Shine -->
+          <ellipse cx="56" cy="62" rx="14" ry="22" fill="rgba(255,255,255,0.28)" transform="rotate(-18,56,62)"/>
+          <!-- Yolk -->
+          <ellipse cx="80" cy="110" rx="28" ry="28" fill="url(#yolkGrad)" opacity="0.15"/>
+          <!-- Stars / quality -->
+          <text x="80" y="118" text-anchor="middle" font-size="11" fill="#C8963E" font-weight="bold" opacity="0.5">AA</text>
+        </svg>
+        <div class="egg-card-label">Huevo Tipo AA</div>
+        <div class="egg-card-sub">60 – 66.9 g · Calidad Premium</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Natural sin preservativos</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Referencias de producto</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">7.6–8.5</div>
+      <div class="stat-label">pH garantizado</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">21–25°C</div>
+      <div class="stat-label">Temperatura de conservación</div>
+    </div>
+  </div>
+</div>
+
+<!-- FICHA TÉCNICA -->
+<div id="ficha" style="background:var(--green-pale);">
+  <div id="ficha-inner">
+    <div class="section-tag reveal">Documento Oficial</div>
+    <h2 class="section-title reveal">Ficha Técnica<br>Huevos Frescos de Gallina</h2>
+    <p class="section-lead reveal">
+      Información técnica completa para entes certificadores, importadores y organismos reguladores. Todos los datos corresponden a la producción bajo estándares de inocuidad de <strong>Avícolas RR del Oriente SAS</strong> / Granja El Recuerdo Avícola JS.
+    </p>
+
+    <!-- Trazabilidad -->
+    <div style="background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:6px;padding:1.2rem 1.8rem;display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:2rem;" class="reveal">
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Lote / Granja</div>
+        <div style="font-weight:600;color:var(--text);">Granja Agustín</div>
+      </div>
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Fecha de Producción</div>
+        <div style="font-weight:600;color:var(--text);">31 de Julio de 2023</div>
+      </div>
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Fecha de Vencimiento</div>
+        <div style="font-weight:600;color:var(--text);">31 de Agosto de 2023</div>
+      </div>
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">NIT</div>
+        <div style="font-weight:600;color:var(--text);">900.249.983-1</div>
+      </div>
+    </div>
+
+    <!-- Tipos de producto -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--green);margin-bottom:1rem;" class="reveal">1. Tipos de Producto</h3>
+    <table class="tipos-table reveal">
+      <thead>
+        <tr>
+          <th>Referencia</th>
+          <th>Masa (g)</th>
+          <th>Categoría</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge-ref">Yumbo</span></td><td>&gt; 78 g</td><td>Premium Superior</td></tr>
+        <tr><td><span class="badge-ref">Extra</span></td><td>67 – 77.9 g</td><td>Extra Grande</td></tr>
+        <tr><td><span class="badge-ref">AA</span></td><td>60 – 66.9 g</td><td>Grande</td></tr>
+        <tr><td><span class="badge-ref">A</span></td><td>55 – 59.9 g</td><td>Mediano Grande</td></tr>
+        <tr><td><span class="badge-ref">B</span></td><td>46 – 54.9 g</td><td>Mediano</td></tr>
+        <tr><td><span class="badge-ref">C</span></td><td>&lt; 46 g</td><td>Pequeño</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Cards detalles -->
+    <div class="ficha-grid" style="margin-top:2rem;">
+      <div class="ficha-card reveal">
+        <div class="ficha-card-icon">🥚</div>
+        <h3>2. Descripción Física</h3>
+        <p>Cáscara brillante con aspecto a cera. Yema circular y consistente que se separa con facilidad de la clara. Clara no muy líquida. Sin turbidez al trasluz.</p>
+      </div>
+      <div class="ficha-card reveal">
+        <div class="ficha-card-icon">🔬</div>
+        <h3>3. Características Físicas</h3>
+        <p>Color blanco colorado.</p>
+        <p class="value">pH: 7.6 – 8.5</p>
+        <p>Textura ovalada. Estado de la prima: <strong>Líquido</strong>.</p>
+      </div>
+      <div class="ficha-card reveal">
+        <div class="ficha-card-icon">✅</div>
+        <h3>5. Generales (Inocuidad)</h3>
+        <p>Sin manchas, pecas ni residuo de materia fecal. Sin plumas. Libre de Salmonella, <em>S. pullorum</em>, <em>S. gallinarum</em> y otros patógenos.</p>
+      </div>
+      <div class="ficha-card reveal">
+        <div class="ficha-card-icon">📦</div>
+        <h3>6. Presentaciones</h3>
+        <p>Cubeta de <strong>30 unidades</strong> con tapa vinipelado.</p>
+        <p style="margin-top:6px;">Cubeta de <strong>12 unidades</strong>.</p>
+      </div>
+      <div class="ficha-card reveal">
+        <div class="ficha-card-icon">🌡️</div>
+        <h3>7. Temperatura</h3>
+        <p>Conservación entre <strong>21 y 25 grados centígrados</strong>.</p>
+      </div>
+      <div class="ficha-card reveal">
+        <div class="ficha-card-icon">🌿</div>
+        <h3>Sin Preservativos</h3>
+        <p>Producto 100% natural sin aditivos ni conservantes. Apto para estándares de exportación internacional.</p>
+      </div>
+    </div>
+
+    <!-- Bloque descarga -->
+    <div class="download-block reveal">
+      <div class="download-text">
+        <h3>Descarga la Ficha Técnica Oficial</h3>
+        <p>Documento en PDF certificado y listo para presentar ante entes reguladores, importadores y organismos de certificación internacional.</p>
+      </div>
+      <a href="ficha_tecnica_huevos_granja_el_recuerdo.pdf" download class="btn-download">
+        ⬇ Descargar Ficha Técnica PDF
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE NOSOTROS -->
+<div id="nosotros">
+  <section>
+    <div class="about-grid">
+      <div>
+        <div class="section-tag reveal">Quiénes Somos</div>
+        <h2 class="section-title reveal">Producción Avícola<br>con Visión Global</h2>
+        <p class="section-lead reveal" style="margin-bottom:1rem;">
+          Granja El Recuerdo Avícola JS es una empresa dedicada a la producción, comercialización y exportación de huevos frescos de gallina a nivel internacional, con procesos que garantizan la más alta calidad e inocuidad.
+        </p>
+        <ul class="about-list reveal">
+          <li>Producción con estricto control de bioseguridad y bienestar animal.</li>
+          <li>Trazabilidad completa desde la granja hasta el destino final.</li>
+          <li>Cumplimiento de normativas sanitarias nacionales e internacionales.</li>
+          <li>6 referencias de producto para todos los mercados y necesidades.</li>
+          <li>Cadena de frío y conservación entre 21 y 25°C garantizada.</li>
+          <li>Libre de Salmonella y agentes patógenos certificado en lote.</li>
+          <li>Empaque en cubetas selladas de 12 y 30 unidades para exportación.</li>
+        </ul>
+      </div>
+      <div class="about-img-placeholder reveal">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="40" cy="46" rx="22" ry="27" fill="rgba(200,150,62,0.5)"/>
+          <ellipse cx="26" cy="40" rx="14" ry="18" fill="rgba(200,150,62,0.3)"/>
+          <ellipse cx="54" cy="42" rx="14" ry="18" fill="rgba(200,150,62,0.3)"/>
+          <path d="M10 60 Q40 45 70 60" stroke="rgba(74,122,69,0.7)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M15 68 Q40 55 65 68" stroke="rgba(74,122,69,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>Granja El Recuerdo</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<hr class="divider">
+
+<!-- CONTACTO -->
+<div id="contacto" style="background:var(--brown);">
+  <div id="contacto-inner">
+    <div class="section-tag reveal">Información de Contacto</div>
+    <h2 class="section-title reveal">Para Entes Certificadores<br>e Importadores</h2>
+    <p class="section-lead reveal">
+      Estamos disponibles para atender requerimientos de auditoría, certificación y exportación. Toda la documentación técnica está disponible para descarga directa en esta página.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-card-icon">🏢</div>
+        <h4>Razón Social</h4>
+        <p>Avícolas RR del Oriente SAS<br>Granja El Recuerdo Avícola JS<br>NIT: 900.249.983-1</p>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-icon">👤</div>
+        <h4>Representante Legal</h4>
+        <p>Oscar Orlando Romero Romero<br>Representante Legal<br>Avícolas RR Oriente</p>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-card-icon">📄</div>
+        <h4>Documentación Técnica</h4>
+        <p>Ficha técnica disponible en PDF para descarga inmediata. Documento apto para presentación ante organismos reguladores internacionales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-text">Granja El Recuerdo Avícola JS</div>
+  <p>© 2024 Avícolas RR del Oriente SAS · NIT 900.249.983-1 · Exportación internacional de huevos frescos de gallina</p>
+  <p style="margin-top:6px;">Todos los derechos reservados · Documento técnico oficial para entes certificadores</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
